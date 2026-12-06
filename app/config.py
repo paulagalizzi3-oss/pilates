@@ -1,4 +1,5 @@
 import os
+import re
 
 # Carpeta raíz del proyecto (donde están init_db.py y la carpeta web/).
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -14,11 +15,18 @@ def _clean_database_url(raw: str) -> str:
     """Deja la dirección de la base lista para usar, aunque se haya pegado
     con espacios, comillas o el comando `psql` adelante (como la muestra Neon)."""
     url = (raw or "").strip()
+    # Si en el texto pegado hay una dirección postgres (aunque venga con
+    # "psql", "DATABASE_URL=", comillas, <> u otro texto alrededor), usamos solo esa.
+    match = re.search(r"postgres(?:ql)?(?:\+\w+)?://[^\s'\"<>]+", url)
+    if match:
+        url = match.group(0)
     if url.lower().startswith("psql "):
         url = url[5:].strip()
-    url = url.strip("'\"").strip()
+    url = url.strip("'\"<>").strip()
     if not url:
         return ""
+    if url.startswith("postgresql+"):
+        return url
     # Railway, Neon y otros entregan "postgres://" o "postgresql://". Indicamos
     # siempre el conector psycopg2 (el que está en requirements.txt): las
     # versiones nuevas de SQLAlchemy, si no se aclara, buscan otro conector.
