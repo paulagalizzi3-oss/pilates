@@ -6,7 +6,7 @@ def seed_data():
     import os
     from app import config
     # Estos son datos de PRUEBA: solo se cargan en la base local (SQLite),
-    # nunca en la base real de Render.
+    # nunca en la base real (la publicada).
     if not config.DATABASE_URL.startswith("sqlite"):
         print("DATABASE_URL apunta a una base real: no se cargan datos de prueba.")
         return

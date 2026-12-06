@@ -19,7 +19,7 @@ def ensure_initial_admin():
     """Crea el primer administrador si la base todavía no tiene ninguno.
 
     Usa las variables de entorno ADMIN_USERNAME y ADMIN_PASSWORD. Así, la primera
-    vez que la app arranca en Render con la base vacía, ya se puede ingresar.
+    vez que la app arranca publicada con la base vacía, ya se puede ingresar.
     Si ya existe algún administrador, no hace nada.
     """
     if not (config.ADMIN_USERNAME and config.ADMIN_PASSWORD):
@@ -423,7 +423,7 @@ def service_worker():
 
 @app.get("/health", include_in_schema=False)
 def health():
-    """Chequeo simple que usa Render para saber que la app está en marcha."""
+    """Chequeo simple que usa el servidor para saber que la app está en marcha."""
     return {"status": "ok"}
 
 # Servir estáticos
