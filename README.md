@@ -61,16 +61,20 @@ Este es un sistema desarrollado en Python para gestionar las agendas semanales d
 
 ---
 
-## 🌐 Publicar en Render
+## 🌐 Publicar en Railway
 
-La app está lista para Render (archivo `render.yaml`).
+La app está lista para Railway: la reconoce sola y la arranca sin configurar nada más. A diferencia del plan gratis de Render, no se apaga cuando nadie la usa.
 
-1. Creá una base PostgreSQL (por ejemplo, gratis en [neon.tech](https://neon.tech)) y copiá su dirección de conexión.
-2. En [render.com](https://render.com): **New › Blueprint** y elegí este repositorio.
-3. Completá las variables que pide:
+1. Tené a mano la dirección de conexión de tu base PostgreSQL (por ejemplo, la de [neon.tech](https://neon.tech)).
+2. En [railway.com](https://railway.com): **New Project › Deploy from GitHub repo** y elegí este repositorio.
+3. En el servicio que se crea, entrá a **Variables** y agregá:
    - `DATABASE_URL`: la dirección de la base.
    - `ADMIN_USERNAME` y `ADMIN_PASSWORD`: el usuario y la contraseña del primer administrador.
-4. Al terminar, Render te da la dirección de la app (por ejemplo `https://control-de-turnos.onrender.com`).
+   - `ADMIN_NAME`: el nombre que se muestra del administrador (por ejemplo `Paula`).
+   - `DEBUG`: `False`.
+4. En **Settings › Networking**, tocá **Generate Domain**. Railway te da la dirección de la app (por ejemplo `https://pilates-production.up.railway.app`).
+
+Cada vez que se suben cambios a la rama principal en GitHub, Railway publica la versión nueva sola.
 
 La primera vez que arranca, la app crea las tablas y el administrador. Los datos de prueba de `init_db.py` **nunca** se cargan en la base real.
 
@@ -90,6 +94,6 @@ En Android y computadora, el navegador ofrece **Instalar**. En iPhone: Safari �
 - `app/main.py`: Endpoints REST del backend y provisión del frontend estático.
 - `web/`: Archivos HTML, CSS y JavaScript del Dashboard.
 - `init_db.py`: Script para cargar datos simulados (solo en la base local).
-- `render.yaml`: Configuración para publicar en Render.
+- `main.py` y `.python-version`: Arranque y versión de Python para publicar en Railway.
 - `web/manifest.webmanifest` y `web/sw.js`: Instalación como app.
 - `test_pilates.py`: Conjunto de pruebas unitarias.
